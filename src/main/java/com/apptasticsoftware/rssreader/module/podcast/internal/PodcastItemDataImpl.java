@@ -30,6 +30,7 @@ public class PodcastItemDataImpl implements PodcastItemData, PodcastItemDataProv
     private List<PodcastSocialInteract> podcastSocialInteracts;
     private List<PodcastContentLink> podcastContentLinks;
     private List<PodcastTxt> podcastTxts;
+    private List<PodcastFunding> podcastFundings;
     private String podcastLiveItemStatus;
     private String podcastLiveItemStart;
     private String podcastLiveItemEnd;
@@ -338,6 +339,19 @@ public class PodcastItemDataImpl implements PodcastItemData, PodcastItemDataProv
             podcastTxts = new ArrayList<>();
         }
         podcastTxts.add(podcastTxt);
+    }
+
+    @Override
+    public List<PodcastFunding> getPodcastFundings() {
+        return emptyListIfNull(podcastFundings);
+    }
+
+    @Override
+    public void addPodcastFunding(PodcastFunding podcastFunding) {
+        if (podcastFundings == null) {
+            podcastFundings = new ArrayList<>();
+        }
+        podcastFundings.add(podcastFunding);
     }
 
     /**

@@ -151,6 +151,7 @@ public class PodcastExtensions {
         registry.addOnItemTag("podcast:socialInteract", item -> item.addPodcastSocialInteract(new PodcastSocialInteract()));
         registry.addOnItemTag("podcast:contentLink", item -> item.addPodcastContentLink(new PodcastContentLink()));
         registry.addOnItemTag("podcast:txt", item -> item.addPodcastTxt(new PodcastTxt()));
+        registry.addOnItemTag("podcast:funding", item -> item.addPodcastFunding(new PodcastFunding()));
     }
 
     private static void itemTagExtensions(FeedExtensionRegistry<? extends PodcastChannel, ? extends PodcastItem> registry) {
@@ -160,6 +161,7 @@ public class PodcastExtensions {
         registry.addItemExtension("podcast:person", (item, value) -> getLast(item.getPodcastPersons()).setPerson(value));
         registry.addItemExtension("podcast:contentLink", (item, value) -> getLast(item.getPodcastContentLinks()).setContentLink(value));
         registry.addItemExtension("podcast:txt", (item, value) -> getLast(item.getPodcastTxts()).setTxt(value));
+        registry.addItemExtension("podcast:funding", (item, value) -> Optional.ofNullable(getLast(item.getPodcastFundings())).ifPresent(funding -> funding.setFunding(value)));
     }
 
     @SuppressWarnings("java:S1192")
@@ -240,6 +242,7 @@ public class PodcastExtensions {
         registry.addItemExtension("podcast:liveItem", "start", PodcastItemData::setPodcastLiveItemStart);
         registry.addItemExtension("podcast:liveItem", "end", PodcastItemData::setPodcastLiveItemEnd);
         registry.addItemExtension("podcast:txt", "purpose", (item, value) -> getLast(item.getPodcastTxts()).setPurpose(value));
+        registry.addItemExtension("podcast:funding", "url", (item, value) -> Optional.ofNullable(getLast(item.getPodcastFundings())).ifPresent(funding -> funding.setUrl(value)));
     }
 
     private static void channelPodcastValuePodcastValueTimeSplitPodcastRemoteItem(PodcastChannel channel, String value, BiConsumer<PodcastRemoteItem, String> setter) {

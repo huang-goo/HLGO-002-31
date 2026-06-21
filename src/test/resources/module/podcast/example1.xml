@@ -32,6 +32,8 @@
         <podcast:block id="amazon">no</podcast:block>
 
         <podcast:funding url="https://example.com/donate">Support the show!</podcast:funding>
+        <podcast:funding url="https://www.patreon.com/examplepodcast">Become a Patron!</podcast:funding>
+        <podcast:funding url="https://paypal.me/examplepodcast">Donate via PayPal</podcast:funding>
 
         <podcast:location geo="geo:30.2672,97.7431" osm="R113314">Austin, TX</podcast:location>
         <podcast:medium>podcast</podcast:medium>
@@ -101,6 +103,8 @@
             <podcast:season name="Podcasting 2.0">1</podcast:season>
             <podcast:episode display="S1E3">1.3</podcast:episode>
             <podcast:chapters url="https://example.com/ep3_chapters.json" type="application/json"/>
+            <podcast:funding url="https://example.com/ep3/special">Support this episode!</podcast:funding>
+            <podcast:funding url="https://www.buymeacoffee.com/ep3">Buy me a coffee for this episode</podcast:funding>
             <podcast:soundbite startTime="33.833" duration="42.25">Why the Podcast Namespace Matters</podcast:soundbite>
             <podcast:transcript url="https://example.com/ep3/transcript.txt" type="text/plain"  />
             <podcast:transcript url="https://example.com/episode1/transcript.json" type="application/json" language="es" rel="captions"/>

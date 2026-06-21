@@ -89,9 +89,13 @@ class PodcastFeedReaderTest {
             assertThat(channel.getPodcastBlocks().get(1).isBlock()).isFalse();
             assertThat(channel.getPodcastBlocks().get(2).getId()).hasValue("amazon");
             assertThat(channel.getPodcastBlocks().get(2).isBlock()).isFalse();
-            assertThat(channel.getPodcastFundings()).hasSize(1);
+            assertThat(channel.getPodcastFundings()).hasSize(3);
             assertThat(channel.getPodcastFundings().get(0).getFunding()).isEqualTo("Support the show!");
             assertThat(channel.getPodcastFundings().get(0).getUrl()).isEqualTo("https://example.com/donate");
+            assertThat(channel.getPodcastFundings().get(1).getFunding()).isEqualTo("Become a Patron!");
+            assertThat(channel.getPodcastFundings().get(1).getUrl()).isEqualTo("https://www.patreon.com/examplepodcast");
+            assertThat(channel.getPodcastFundings().get(2).getFunding()).isEqualTo("Donate via PayPal");
+            assertThat(channel.getPodcastFundings().get(2).getUrl()).isEqualTo("https://paypal.me/examplepodcast");
             assertThat(channel.getPodcastLocations()).hasSize(1);
             assertThat(channel.getPodcastLocations().get(0).getLocation()).isEqualTo("Austin, TX");
             assertThat(channel.getPodcastLocations().get(0).getGeo()).hasValue("geo:30.2672,97.7431");
@@ -210,6 +214,11 @@ class PodcastFeedReaderTest {
         assertTrue(item.getPodcastChapters().isPresent());
         assertThat(item.getPodcastChapters().get().getUrl()).isEqualTo("https://example.com/ep3_chapters.json");
         assertThat(item.getPodcastChapters().get().getType()).isEqualTo("application/json");
+        assertThat(item.getPodcastFundings()).hasSize(2);
+        assertThat(item.getPodcastFundings().get(0).getFunding()).isEqualTo("Support this episode!");
+        assertThat(item.getPodcastFundings().get(0).getUrl()).isEqualTo("https://example.com/ep3/special");
+        assertThat(item.getPodcastFundings().get(1).getFunding()).isEqualTo("Buy me a coffee for this episode");
+        assertThat(item.getPodcastFundings().get(1).getUrl()).isEqualTo("https://www.buymeacoffee.com/ep3");
         assertThat(item.getPodcastSoundbites()).hasSize(1);
         assertThat(item.getPodcastSoundbites().get(0).getStartTime()).isEqualTo(33.833);
         assertThat(item.getPodcastSoundbites().get(0).getStartTimeAsDuration()).isEqualTo(Duration.ofMillis(33833));

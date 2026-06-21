@@ -110,6 +110,14 @@ public interface PodcastItemData {
         ((PodcastItemDataProvider) this).podcastItemData().addPodcastTxt(podcastTxt);
     }
 
+    default List<PodcastFunding> getPodcastFundings() {
+        return ((PodcastItemDataProvider) this).podcastItemData().getPodcastFundings();
+    }
+
+    default void addPodcastFunding(PodcastFunding podcastFunding) {
+        ((PodcastItemDataProvider) this).podcastItemData().addPodcastFunding(podcastFunding);
+    }
+
     default boolean isPodcastLiveItem() {
         return ((PodcastItemDataProvider) this).podcastItemData().isPodcastLiveItem();
     }
